@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "question": "查询所有用户",
+    "gold_sql": "SELECT * FROM users;"
+  },
+  {
+    "id": 2,
+    "question": "查询所有订单",
+    "gold_sql": "SELECT * FROM orders;"
+  },
+  {
+    "id": 3,
+    "question": "查询所有北京用户",
+    "gold_sql": "SELECT * FROM users WHERE city = '北京';"
+  },
+  {
+    "id": 4,
+    "question": "查询所有上海用户",
+    "gold_sql": "SELECT * FROM users WHERE city = '上海';"
+  },
+  {
+    "id": 5,
+    "question": "查询金额大于100的订单",
+    "gold_sql": "SELECT * FROM orders WHERE amount > 100;"
+  },
+  {
+    "id": 6,
+    "question": "查询金额在50到200之间的订单",
+    "gold_sql": "SELECT * FROM orders WHERE amount BETWEEN 50 AND 200;"
+  },
+  {
+    "id": 7,
+    "question": "查询2023年的订单",
+    "gold_sql": "SELECT * FROM orders WHERE YEAR(created_at) = 2023;"
+  },
+  {
+    "id": 8,
+    "question": "查询2023年之后的订单",
+    "gold_sql": "SELECT * FROM orders WHERE created_at >= '2023-01-01';"
+  },
+  {
+    "id": 9,
+    "question": "查询订单总金额",
+    "gold_sql": "SELECT SUM(amount) AS total_amount FROM orders;"
+  },
+  {
+    "id": 10,
+    "question": "查询订单平均金额",
+    "gold_sql": "SELECT AVG(amount) AS avg_amount FROM orders;"
+  },
+  {
+    "id": 11,
+    "question": "查询订单数量",
+    "gold_sql": "SELECT COUNT(*) AS order_count FROM orders;"
+  },
+  {
+    "id": 12,
+    "question": "查询每个用户的订单总金额",
+    "gold_sql": "SELECT user_id, SUM(amount) AS total_amount FROM orders GROUP BY user_id;"
+  },
+  {
+    "id": 13,
+    "question": "查询每个用户的订单数量",
+    "gold_sql": "SELECT user_id, COUNT(*) AS order_count FROM orders GROUP BY user_id;"
+  },
+  {
+    "id": 14,
+    "question": "查询每个用户的订单总金额（带用户名）",
+    "gold_sql": "SELECT u.name, SUM(o.amount) AS total_amount FROM users u JOIN orders o ON u.id = o.user_id GROUP BY u.name;"
+  },
+  {
+    "id": 15,
+    "question": "查询每个北京用户的订单总金额",
+    "gold_sql": "SELECT u.name, SUM(o.amount) AS total_amount FROM users u JOIN orders o ON u.id = o.user_id WHERE u.city = '北京' GROUP BY u.name;"
+  },
+  {
+    "id": 16,
+    "question": "查询每个城市的订单总金额",
+    "gold_sql": "SELECT u.city, SUM(o.amount) AS total_amount FROM users u JOIN orders o ON u.id = o.user_id GROUP BY u.city;"
+  },
+  {
+    "id": 17,
+    "question": "查询订单金额最高的3条订单的完整信息",
+    "gold_sql": "SELECT * FROM orders ORDER BY amount DESC LIMIT 3;"
+  },
+  {
+    "id": 18,
+    "question": "查询订单总金额最高的用户",
+    "gold_sql": "SELECT u.name, SUM(o.amount) AS total_amount FROM users u JOIN orders o ON u.id = o.user_id GROUP BY u.name ORDER BY total_amount DESC LIMIT 1;"
+  },
+  {
+    "id": 19,
+    "question": "查询2023年每个用户的订单总金额",
+    "gold_sql": "SELECT u.name, SUM(o.amount) AS total_amount FROM users u JOIN orders o ON u.id = o.user_id WHERE YEAR(o.created_at) = 2023 GROUP BY u.name;"
+  },
+  {
+    "id": 20,
+    "question": "查询2023年北京用户的订单总金额",
+    "gold_sql": "SELECT u.name, SUM(o.amount) AS total_amount FROM users u JOIN orders o ON u.id = o.user_id WHERE u.city = '北京' AND YEAR(o.created_at) = 2023 GROUP BY u.name;"
+  }
+]
